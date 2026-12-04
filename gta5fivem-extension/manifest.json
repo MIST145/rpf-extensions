@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "GTA5 Mods → FiveM Converter",
+  "version": "2.1.0",
+  "description": "Adiciona um botão de conversão nas páginas de mods do gta5-mods.com para gerar recursos FiveM prontos a usar.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "*://*.gta5-mods.com/*",
+    "*://convert.cfx.rs/*"
+  ],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "action": {
+    "default_popup": "src/popup.html",
+    "default_title": "GTA5 Mods → FiveM Converter",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.gta5-mods.com/*"],
+      "js": ["src/content.js"],
+      "css": ["src/content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

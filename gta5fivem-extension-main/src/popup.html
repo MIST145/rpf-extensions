@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="popup.css" />
+    <title>GTA5Mods → FiveM</title>
+  </head>
+  <body>
+    <header>
+      <h1>GTA5Mods → FiveM</h1>
+    </header>
+
+    <main>
+      <!-- Estado atual -->
+      <section id="current-section">
+        <h2>Estado atual</h2>
+        <div id="current-status" class="status-box">
+          <p class="status-idle">Nenhuma conversão ativa nesta aba.</p>
+        </div>
+      </section>
+
+      <!-- Histórico -->
+      <section id="history-section">
+        <div class="section-header">
+          <h2>Histórico</h2>
+          <button id="clear-history" class="btn-text">Limpar</button>
+        </div>
+        <ul id="history-list" class="history-list"></ul>
+        <p id="history-empty" class="muted">Nenhuma conversão anterior.</p>
+      </section>
+    </main>
+
+    <footer>
+      <small>Converte mods de gta5-mods.com em resources FiveM via convert.cfx.rs</small>
+    </footer>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,84 @@
+/* Estilos do botão injectado na página gta5-mods.com */
+
+#g2f-convert-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 5px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background 0.15s, opacity 0.15s, transform 0.1s;
+  text-decoration: none;
+  white-space: nowrap;
+  margin-bottom: 8px;
+  width: 100%;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+#g2f-convert-btn:hover:not([disabled]) {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+#g2f-convert-btn:active:not([disabled]) {
+  transform: translateY(0);
+}
+
+#g2f-convert-btn[disabled] {
+  cursor: not-allowed;
+  opacity: 0.75;
+}
+
+/* Estados */
+#g2f-convert-btn.g2f-btn--idle {
+  background: #6366f1;
+  color: #ffffff;
+}
+
+#g2f-convert-btn.g2f-btn--busy {
+  background: #4f46e5;
+  color: #c7d2fe;
+}
+
+#g2f-convert-btn.g2f-btn--done {
+  background: #16a34a;
+  color: #ffffff;
+}
+
+#g2f-convert-btn.g2f-btn--error {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+/* Ícone */
+#g2f-convert-btn .g2f-icon {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+#g2f-convert-btn .g2f-icon svg {
+  display: block;
+}
+
+/* Animação de rotação para o spinner */
+@keyframes g2f-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+#g2f-convert-btn .g2f-spin {
+  animation: g2f-spin 0.9s linear infinite;
+}
+
+/* Label */
+#g2f-convert-btn .g2f-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

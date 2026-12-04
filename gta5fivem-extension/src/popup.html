@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="popup.css" />
+    <title>GTA5 Mods → FiveM</title>
+  </head>
+  <body>
+    <header class="header">
+      <div class="header-logo">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20">
+          <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+      </div>
+      <div class="header-text">
+        <h1>GTA5 Mods <span class="arrow">→</span> FiveM</h1>
+        <p class="subtitle">Conversor de recursos</p>
+      </div>
+    </header>
+
+    <main class="main">
+
+      <!-- Estado: não está numa página de mod -->
+      <section id="state-idle" class="state-card state-card--muted hidden">
+        <div class="state-icon">🎮</div>
+        <p class="state-title">Nenhum mod aberto</p>
+        <p class="state-desc">
+          Abre uma página de mod em <strong>gta5-mods.com</strong> e clica no botão
+          <em>"Convert to FiveM resource"</em> que aparece junto ao download.
+        </p>
+        <a href="https://www.gta5-mods.com" target="_blank" class="btn-link">Ir para gta5-mods.com ↗</a>
+      </section>
+
+      <!-- Estado: conversão a decorrer -->
+      <section id="state-converting" class="state-card hidden">
+        <div class="state-icon state-icon--spin">⟳</div>
+        <p class="state-title">A converter…</p>
+        <p id="converting-msg" class="state-desc"></p>
+        <div class="progress-track">
+          <div class="progress-bar progress-bar--indeterminate"></div>
+        </div>
+        <p class="state-hint">Podes fechar este popup. A conversão continua em segundo plano.</p>
+      </section>
+
+      <!-- Estado: concluído -->
+      <section id="state-done" class="state-card hidden">
+        <div class="state-icon">✅</div>
+        <p class="state-title">Conversão concluída!</p>
+        <p id="done-filename" class="state-desc"></p>
+        <button id="btn-download" class="btn-primary">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" width="16" height="16">
+            <path d="M10 3a1 1 0 011 1v7.586l2.293-2.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 111.414-1.414L9 11.586V4a1 1 0 011-1z"/>
+            <path d="M3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"/>
+          </svg>
+          Descarregar recurso FiveM
+        </button>
+      </section>
+
+      <!-- Estado: erro -->
+      <section id="state-error" class="state-card state-card--error hidden">
+        <div class="state-icon">⚠️</div>
+        <p class="state-title">Erro na conversão</p>
+        <p id="error-msg" class="state-desc"></p>
+        <button id="btn-retry" class="btn-secondary">Tentar novamente</button>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <span>API: <code>convert.cfx.rs</code></span>
+    </footer>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
